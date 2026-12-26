@@ -1,4 +1,4 @@
-![Movie Recommendation Engine](screenshots/banner.svg)
+**Movie Recommendation Engine**
 
 A content-based movie recommender with a Streamlit web app. Pick a movie and get 5 similar titles with their posters.
 
