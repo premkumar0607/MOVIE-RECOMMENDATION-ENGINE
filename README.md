@@ -1,74 +1,106 @@
-**Movie Recommender System**
+# Movie Recommendation Engine
 
-This project is a **Movie Recommender System** built using **Streamlit**. The app suggests movies based on the similarity between them using a pre-trained model. The movie data is fetched from **The Movie Database (TMDb)** API, and movie posters are displayed along with recommendations.
+A content-based movie recommender with a Streamlit web app. Pick a movie and get 5 similar titles with their posters.
 
-Installation
+## Features
 
-To run the code, you need to install the following libraries:
+- Searchable dropdown of about 4,800 movies
+- Top 5 recommendations for the selected movie
+- Posters fetched live from the TMDb API
 
-pip install streamlit pandas requests
+## How It Works
 
-If you're using a virtual environment, make sure to activate it before running the above commands.
+```
+TMDb 5000 CSVs → merge → extract features → build tags → vectorize → cosine similarity → Streamlit app
+```
 
-How the Code Works
+1. **Merge** the movies and credits datasets on title.
+2. **Clean** by dropping rows with missing values.
+3. **Extract** genres, the top 3 cast members and the director.
+4. **Build tags** from the overview, genres, cast and director. Spaces inside names are removed, so `Sam Worthington` becomes `SamWorthington`.
+5. **Vectorize** the tags with Bag of Words (`CountVectorizer`, 5,000 features, English stop words removed).
+6. **Compare** every pair of movies with cosine similarity.
+7. **Recommend** the 5 closest matches.
 
-Streamlit and Pickle are used to create the user interface and load pre-trained models (movie data and similarity scores). Pandas manages the movie dataset, and Requests fetches data from the TMDb API, including movie posters.
+This is content-based filtering, so it needs no user ratings or watch history.
 
-Code Explanation
+## Example
 
-The app title is set using st.title('Movie Recommender System').
+| Selected movie | Top recommendations |
+|---|---|
+| The Dark Knight Rises | The Dark Knight, Batman Forever, Batman, Batman Begins |
+| The Avengers | Avengers: Age of Ultron, Allegiant, Captain America: Civil War, Iron Man 3 |
 
-Function: fetch_poster(movie_id)
+## Tech Stack
 
-This function retrieves the movie poster from the TMDb API using the movie ID. It formats the API response into a complete URL for the poster image.
+| Purpose | Tools |
+|---|---|
+| Data processing | Pandas, NumPy |
+| Machine learning | scikit-learn |
+| Text processing | NLTK (PorterStemmer) |
+| Web app | Streamlit |
+| Posters | TMDb API, Requests |
 
-Function: recommend(movie)
+## Project Structure
 
-Finds the selected movie's index and retrieves a list of similar movies using the similarity scores. It fetches the top 5 most similar movies and their posters by calling fetch_poster(). Returns the list of recommended movie names and poster URLs.
+```
+├── app.py            # Streamlit application
+├── Untitled.ipynb    # Data processing and model building
+├── datasets.zip      # TMDb 5000 movies and credits CSVs
+└── README.md
+```
 
-Main App Flow
+## Getting Started
 
-A selectbox allows the user to choose a movie. When the user clicks the "Show Recommendation" button, the app calls the recommend() function, displaying the top 5 recommended movies with their posters in a grid.
+### 1. Clone and install
 
-Dataset
+```bash
+git clone https://github.com/premkumar0607/MOVIE-RECOMMENDATION-ENGINE.git
+cd MOVIE-RECOMMENDATION-ENGINE
+pip install streamlit pandas numpy requests scikit-learn nltk notebook
+```
 
-The dataset used in this project can be downloaded from the Kaggle TMDb Movie Metadata page: https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata?resource=download
-Download the dataset or extract the required data from the .rar file. Place it in the project repository and use it as per the instructions in the code.
+### 2. Extract the data
 
-TMDb API
+Extract `datasets.zip` into the project folder, so that both CSV files sit next to the notebook.
 
-This project uses the TMDb API to fetch additional data such as movie posters. You will need to create an API key from TMDb to use this functionality. Visit the TMDb API for more information: https://developer.themoviedb.org/v4/reference/intro/getting-started
+### 3. Build the model files
 
-File Requirements
+```bash
+jupyter notebook Untitled.ipynb
+```
 
-Ensure that the following files are present in the repository for the code to run properly:
+Run all cells. This creates `movies.pkl` and `similarity.pkl`. The similarity file is about 185 MB, which is why it is not stored in the repository.
 
-movies.pkl: Pickle file containing movie data.
-similarity.pkl: Pickle file containing similarity scores between movies.
-How to Run the App
+### 4. Add your TMDb API key
 
-Download or clone the repository.
-Ensure you have installed the required libraries.
-Run the following command to start the Streamlit app:
+Get a key from [TMDb](https://developer.themoviedb.org/) and set it in the `fetch_poster` function in `app.py`.
 
+### 5. Run the app
+
+```bash
 streamlit run app.py
+```
 
-The app will open in your browser, and you can start using the movie recommendation system.
+## Limitations
 
-Modules Used
+- The stemming step runs after vectorization, so it does not affect the current recommendations.
+- Keywords are processed but not included in the tags.
+- A movie without a poster can cause the app to raise an error.
+- Movies that share a title are not told apart.
 
-Streamlit: Interactive web interface
-Pandas: Handling the movie dataset
-Requests: Fetching movie posters from TMDb
-Pickle: Loading pre-trained models
-License
+## Future Improvements
 
-This project is licensed under the MIT License. You are free to use, modify, and distribute the code under the terms of the license.
+- Apply stemming before vectorization and add keywords to the tags
+- Compare TF-IDF and sentence embeddings with Bag of Words
+- Move the API key to Streamlit secrets
+- Deploy the app online
 
-Copyright
+## Acknowledgements
 
-The movie data is provided by The Movie Database (TMDb). This product uses the TMDb API but is not endorsed or certified by TMDb.
+Data: [TMDb 5000 Movie Dataset](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata). This product uses the TMDb API but is not endorsed or certified by TMDb.
 
-Note: Ensure that you adhere to TMDb's terms of service when using the API in your project.
+## Author
 
-© 2025 Prem Kumar. All rights reserved.
+**Prem Kumar R**
+[GitHub](https://github.com/premkumar0607) · [LinkedIn](https://linkedin.com/in/prem-kumar-2003in) · [Portfolio](https://premkumar0607.github.io/prem-portfolio/)
