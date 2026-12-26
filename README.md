@@ -1,7 +1,5 @@
 # 🎬 Movie Recommendation Engine 🍿
 
-![Movie Recommendation Engine](screenshots/banner.svg)
-
 🎯 A content-based movie recommender with a Streamlit web app. Pick a movie and get 5 similar titles with their posters.
 
 📄 **IEEE Xplore publication:** [ieeexplore.ieee.org/document/11026156](https://ieeexplore.ieee.org/document/11026156)
